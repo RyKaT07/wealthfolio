@@ -1952,5 +1952,15 @@
       "internalTransfer": "내부 이체",
       "notExternal": "외부로 표시되지 않음"
     }
-  }
+  },
+  "after_tax_title": "세후 순자산",
+  "after_tax_description": "오늘 모두 매도한다고 가정하고, 미실현 이익에 대한 세금과 출구 비용을 뺀 값을 표시합니다. 기본값은 꺼짐이며 세율이나 규칙은 미리 설정되어 있지 않습니다.",
+  "after_tax_enabled": "대시보드에 세후 값 표시",
+  "after_tax_rate": "이익에 대한 세율(%)",
+  "after_tax_exempt_accounts": "비과세 계좌",
+  "after_tax_exempt_accounts_description": "이 계좌의 이익에는 세금을 매기지 않습니다(예: 세제 혜택 퇴직·저축 계좌). 출구 비용은 계속 적용됩니다.",
+  "after_tax_json": "설정(JSON)",
+  "after_tax_json_description": "백업용으로 복사하거나 저장한 설정을 붙여 넣으세요. 출구 비용(매도·상환 시 단위당 수수료, 심볼 접두사와 보유 시작일로 지정)은 여기에서 설정합니다.",
+  "after_tax_json_save": "설정 저장",
+  "after_tax_json_invalid": "잘못된 설정"
 }

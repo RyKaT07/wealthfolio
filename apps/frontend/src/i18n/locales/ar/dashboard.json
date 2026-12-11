@@ -132,5 +132,8 @@
     "updating_quotes": "جارٍ تحديث الأسعار..."
   },
   "view_all": "عرض الكل",
-  "welcome_message": "مرحبًا بك في Wealthfolio"
+  "welcome_message": "مرحبًا بك في Wealthfolio",
+  "after_tax_toggle": "بعد الضريبة",
+  "after_tax_toggle_hint": "عرض القيم كما لو بيعت اليوم، بعد خصم الضريبة وتكاليف الخروج",
+  "after_tax_net_of": "بعد خصم {{amount}}"
 }

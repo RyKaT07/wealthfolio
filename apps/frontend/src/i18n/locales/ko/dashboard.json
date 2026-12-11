@@ -110,5 +110,8 @@
     "unavailable": "선택한 포트폴리오를 더 이상 사용할 수 없습니다. 모든 계좌를 표시합니다.",
     "load_error": "선택한 포트폴리오를 불러올 수 없습니다.",
     "empty": "이 포트폴리오에 표시할 계좌가 없습니다."
-  }
+  },
+  "after_tax_toggle": "세후",
+  "after_tax_toggle_hint": "오늘 매도한다고 가정하고 세금과 출구 비용을 뺀 값 표시",
+  "after_tax_net_of": "{{amount}} 차감"
 }

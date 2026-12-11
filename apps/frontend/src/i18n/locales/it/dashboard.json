@@ -117,5 +117,8 @@
     "unavailable": "Il portafoglio selezionato non è più disponibile. Sono visualizzati tutti i conti.",
     "load_error": "Impossibile caricare il portafoglio selezionato.",
     "empty": "Nessun conto da visualizzare in questo portafoglio."
-  }
+  },
+  "after_tax_toggle": "Al netto delle tasse",
+  "after_tax_toggle_hint": "Mostra i valori come se venduti oggi, al netto di tasse e costi di uscita",
+  "after_tax_net_of": "al netto di {{amount}}"
 }

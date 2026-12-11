@@ -2031,5 +2031,15 @@
       "internalTransfer": "Trasferimento interno",
       "notExternal": "Non contrassegnato come esterno"
     }
-  }
+  },
+  "after_tax_title": "Patrimonio netto al netto delle tasse",
+  "after_tax_description": "Mostra i valori come se tutto venisse venduto oggi, al netto delle imposte sulle plusvalenze non realizzate e di eventuali costi di uscita. Disattivato per impostazione predefinita; nessuna aliquota o regola preimpostata.",
+  "after_tax_enabled": "Mostra i valori al netto delle tasse nella dashboard",
+  "after_tax_rate": "Aliquota sulle plusvalenze (%)",
+  "after_tax_exempt_accounts": "Conti esenti da imposte",
+  "after_tax_exempt_accounts_description": "Le plusvalenze di questi conti non sono tassate, ad esempio conti pensionistici o di risparmio agevolati. I costi di uscita si applicano comunque.",
+  "after_tax_json": "Configurazione (JSON)",
+  "after_tax_json_description": "Copiala come backup o incolla una configurazione salvata. I costi di uscita (una commissione per unità in caso di vendita o rimborso, in base al prefisso del simbolo e alla data di apertura) si impostano qui.",
+  "after_tax_json_save": "Salva configurazione",
+  "after_tax_json_invalid": "Configurazione non valida"
 }

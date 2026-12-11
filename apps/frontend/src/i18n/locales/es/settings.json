@@ -2031,5 +2031,15 @@
       "internalTransfer": "Transferencia interna",
       "notExternal": "Sin marcar como externa"
     }
-  }
+  },
+  "after_tax_title": "Patrimonio neto después de impuestos",
+  "after_tax_description": "Muestra los valores como si se vendiera todo hoy, descontando el impuesto sobre las ganancias no realizadas y los costes de salida. Desactivado por defecto; no hay tipos ni reglas predefinidos.",
+  "after_tax_enabled": "Mostrar valores después de impuestos en el panel",
+  "after_tax_rate": "Tipo impositivo sobre ganancias (%)",
+  "after_tax_exempt_accounts": "Cuentas exentas de impuestos",
+  "after_tax_exempt_accounts_description": "Las ganancias de estas cuentas no tributan, por ejemplo cuentas de jubilación o ahorro con ventajas fiscales. Los costes de salida se siguen aplicando.",
+  "after_tax_json": "Configuración (JSON)",
+  "after_tax_json_description": "Cópiala como copia de seguridad o pega una configuración guardada. Los costes de salida (una comisión por unidad al vender o reembolsar, según el prefijo del símbolo y la fecha de apertura) se definen aquí.",
+  "after_tax_json_save": "Guardar configuración",
+  "after_tax_json_invalid": "Configuración no válida"
 }

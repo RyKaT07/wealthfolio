@@ -1979,5 +1979,15 @@
       "internalTransfer": "內部轉帳",
       "notExternal": "未標記為外部"
     }
-  }
+  },
+  "after_tax_title": "稅後淨資產",
+  "after_tax_description": "按今天全部賣出計算顯示數值，扣除未實現收益的稅款及退出成本。預設關閉，不預設任何稅率或規則。",
+  "after_tax_enabled": "在儀表板上顯示稅後數值",
+  "after_tax_rate": "收益稅率（%）",
+  "after_tax_exempt_accounts": "免稅帳戶",
+  "after_tax_exempt_accounts_description": "這些帳戶的收益不計稅，例如享有稅務優惠的退休或儲蓄帳戶。退出成本仍會扣除。",
+  "after_tax_json": "設定（JSON）",
+  "after_tax_json_description": "複製以備份，或貼上已儲存的設定。退出成本（賣出或贖回時每單位的費用，依代碼前綴和建倉日期比對）在此設定。",
+  "after_tax_json_save": "儲存設定",
+  "after_tax_json_invalid": "設定無效"
 }

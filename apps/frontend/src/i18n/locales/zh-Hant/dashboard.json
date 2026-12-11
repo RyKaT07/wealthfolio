@@ -112,5 +112,8 @@
     "unavailable": "所選投資組合已無法使用。正在顯示所有帳戶。",
     "load_error": "無法載入所選投資組合。",
     "empty": "此投資組合中沒有可顯示的帳戶。"
-  }
+  },
+  "after_tax_toggle": "稅後",
+  "after_tax_toggle_hint": "按今天賣出顯示數值，扣除稅款和退出成本",
+  "after_tax_net_of": "已扣除 {{amount}}"
 }

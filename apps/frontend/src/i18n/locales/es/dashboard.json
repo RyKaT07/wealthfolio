@@ -117,5 +117,8 @@
     "unavailable": "La cartera seleccionada ya no está disponible. Se muestran todas las cuentas.",
     "load_error": "No se pudo cargar la cartera seleccionada.",
     "empty": "No hay cuentas para mostrar en esta cartera."
-  }
+  },
+  "after_tax_toggle": "Después de impuestos",
+  "after_tax_toggle_hint": "Mostrar valores como si se vendiera hoy, descontando impuestos y costes de salida",
+  "after_tax_net_of": "descontando {{amount}}"
 }

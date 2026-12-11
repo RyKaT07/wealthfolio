@@ -4,6 +4,7 @@ import { formatZonedDateKey } from "@/features/spending/lib/timezone";
 import { calculatePerformanceSummary } from "@/adapters";
 import { HistoryChart } from "@/components/history-chart";
 import { useHapticFeedback } from "@/hooks";
+import { useAfterTaxValuation } from "@/hooks/use-after-tax-valuation";
 import { useCurrentValuation } from "@/hooks/use-current-account-valuations";
 import { useHoldings } from "@/hooks/use-holdings";
 import { HoldingsScopeNotice } from "@/components/holdings-scope-notice";
@@ -113,7 +114,15 @@ export function DashboardContent({
     });
   }, [allHoldings]);
 
-  const totalValue = portfolioCurrentValuation?.summary.totalValueBase ?? 0;
+  const {
+    config: afterTax,
+    configured: afterTaxConfigured,
+    netValuation,
+    toggle: toggleAfterTax,
+  } = useAfterTaxValuation(portfolioCurrentValuation);
+  const totalValue = netValuation
+    ? netValuation.netTotalBase
+    : (portfolioCurrentValuation?.summary.totalValueBase ?? 0);
 
   const valuationHistoryRange = isAllTime ? undefined : dateRange;
   const { valuationHistory, isLoading: isValuationHistoryLoading } = useValuationHistory(
@@ -231,6 +240,32 @@ export function DashboardContent({
             <PrivacyToggle variant="ghost" />
             <HealthStatusIndicator />
           </div>
+          {afterTaxConfigured && (
+            <button
+              type="button"
+              onClick={() => void toggleAfterTax()}
+              aria-pressed={afterTax.enabled}
+              className="text-muted-foreground hover:text-foreground flex items-center gap-1.5 text-sm font-light"
+              title={t("dashboard:after_tax_toggle_hint")}
+              data-testid="dashboard-after-tax-toggle"
+            >
+              <span className={afterTax.enabled ? "text-success" : ""}>
+                {afterTax.enabled ? "●" : "○"} {t("dashboard:after_tax_toggle")}
+              </span>
+              {netValuation && netValuation.totalDeductionBase > 0 ? (
+                <span>
+                  ·{" "}
+                  {t("dashboard:after_tax_net_of", {
+                    amount: new Intl.NumberFormat(undefined, {
+                      style: "currency",
+                      currency: baseCurrency,
+                      maximumFractionDigits: 0,
+                    }).format(netValuation.totalDeductionBase),
+                  })}
+                </span>
+              ) : null}
+            </button>
+          )}
           <div className="text-md flex min-h-5 flex-wrap items-center gap-x-3">
             {isPortfolioPerformanceLoading ? (
               <div className="flex items-center gap-3">
@@ -325,7 +360,9 @@ export function DashboardContent({
                 accountIds={accountIds}
                 dateRange={dateRange}
                 isAllTime={isAllTime}
-                currentAccountValuations={portfolioCurrentValuation?.accounts}
+                currentAccountValuations={
+                  netValuation ? netValuation.netAccounts : portfolioCurrentValuation?.accounts
+                }
                 isLoadingCurrentValuations={isCurrentValuationLoading}
               />
             </div>

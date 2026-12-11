@@ -2031,5 +2031,15 @@
       "internalTransfer": "Transferência interna",
       "notExternal": "Não marcado como externo"
     }
-  }
+  },
+  "after_tax_title": "Patrimônio líquido após impostos",
+  "after_tax_description": "Mostra os valores como se tudo fosse vendido hoje, descontando o imposto sobre ganhos não realizados e eventuais custos de saída. Desativado por padrão; nenhuma taxa ou regra é predefinida.",
+  "after_tax_enabled": "Mostrar valores após impostos no painel",
+  "after_tax_rate": "Alíquota sobre ganhos (%)",
+  "after_tax_exempt_accounts": "Contas isentas de impostos",
+  "after_tax_exempt_accounts_description": "Os ganhos nestas contas não são tributados, por exemplo contas de aposentadoria ou poupança com benefício fiscal. Os custos de saída continuam a ser aplicados.",
+  "after_tax_json": "Configuração (JSON)",
+  "after_tax_json_description": "Copie como backup ou cole uma configuração salva. Os custos de saída (uma taxa por unidade ao vender ou resgatar, conforme o prefixo do símbolo e a data de abertura) são definidos aqui.",
+  "after_tax_json_save": "Salvar configuração",
+  "after_tax_json_invalid": "Configuração inválida"
 }

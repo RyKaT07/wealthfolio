@@ -1952,5 +1952,15 @@
       "internalTransfer": "内部振替",
       "notExternal": "外部として未指定"
     }
-  }
+  },
+  "after_tax_title": "税引後の純資産",
+  "after_tax_description": "今日すべてを売却した場合の評価額を、含み益にかかる税金と出口コストを差し引いて表示します。既定ではオフで、税率やルールは設定されていません。",
+  "after_tax_enabled": "ダッシュボードに税引後の値を表示",
+  "after_tax_rate": "利益に対する税率（%）",
+  "after_tax_exempt_accounts": "非課税口座",
+  "after_tax_exempt_accounts_description": "これらの口座の利益には課税しません（例：税制優遇のある退職・貯蓄口座）。出口コストは引き続き適用されます。",
+  "after_tax_json": "設定（JSON）",
+  "after_tax_json_description": "バックアップとしてコピーするか、保存した設定を貼り付けます。出口コスト（売却・償還時の1単位あたりの手数料。シンボルの接頭辞と取得日で指定）はここで設定します。",
+  "after_tax_json_save": "設定を保存",
+  "after_tax_json_invalid": "無効な設定"
 }

@@ -1979,5 +1979,15 @@
       "internalTransfer": "Internal transfer",
       "notExternal": "Not marked external"
     }
-  }
+  },
+  "after_tax_title": "After-tax net worth",
+  "after_tax_description": "Show values as if everything were sold today, net of tax on unrealised gains and any exit costs. Off by default; no rates or rules are preset.",
+  "after_tax_enabled": "Show values after tax on the dashboard",
+  "after_tax_rate": "Tax rate on gains (%)",
+  "after_tax_exempt_accounts": "Tax-exempt accounts",
+  "after_tax_exempt_accounts_description": "Gains in these accounts are not taxed, for example tax-sheltered retirement or savings accounts. Exit costs still apply.",
+  "after_tax_json": "Configuration (JSON)",
+  "after_tax_json_description": "Copy this to keep a backup, or paste a saved configuration. Exit costs (a fee per unit when selling or redeeming, matched by symbol prefix and open date) are set here.",
+  "after_tax_json_save": "Save configuration",
+  "after_tax_json_invalid": "Invalid configuration"
 }

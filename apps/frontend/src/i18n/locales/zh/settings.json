@@ -1952,5 +1952,15 @@
       "internalTransfer": "内部转账",
       "notExternal": "未标记为外部"
     }
-  }
+  },
+  "after_tax_title": "税后净资产",
+  "after_tax_description": "按今天全部卖出计算显示数值，扣除未实现收益的税款及退出成本。默认关闭，不预设任何税率或规则。",
+  "after_tax_enabled": "在仪表板上显示税后数值",
+  "after_tax_rate": "收益税率（%）",
+  "after_tax_exempt_accounts": "免税账户",
+  "after_tax_exempt_accounts_description": "这些账户的收益不计税，例如享受税收优惠的退休或储蓄账户。退出成本仍会扣除。",
+  "after_tax_json": "配置（JSON）",
+  "after_tax_json_description": "复制以备份，或粘贴已保存的配置。退出成本（卖出或赎回时每单位的费用，按代码前缀和建仓日期匹配）在此设置。",
+  "after_tax_json_save": "保存配置",
+  "after_tax_json_invalid": "配置无效"
 }

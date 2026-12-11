@@ -2031,5 +2031,15 @@
       "internalTransfer": "Virement interne",
       "notExternal": "Non marqué comme externe"
     }
-  }
+  },
+  "after_tax_title": "Patrimoine net après impôts",
+  "after_tax_description": "Affiche les valeurs comme si tout était vendu aujourd’hui, après impôt sur les plus-values latentes et frais de sortie éventuels. Désactivé par défaut ; aucun taux ni aucune règle n’est prédéfini.",
+  "after_tax_enabled": "Afficher les valeurs après impôts sur le tableau de bord",
+  "after_tax_rate": "Taux d’imposition des plus-values (%)",
+  "after_tax_exempt_accounts": "Comptes exonérés",
+  "after_tax_exempt_accounts_description": "Les plus-values de ces comptes ne sont pas imposées, par exemple les comptes de retraite ou d’épargne défiscalisés. Les frais de sortie s’appliquent toujours.",
+  "after_tax_json": "Configuration (JSON)",
+  "after_tax_json_description": "Copiez-la pour la sauvegarder ou collez une configuration enregistrée. Les frais de sortie (un montant par unité à la vente ou au remboursement, selon le préfixe du symbole et la date d’ouverture) se définissent ici.",
+  "after_tax_json_save": "Enregistrer la configuration",
+  "after_tax_json_invalid": "Configuration non valide"
 }

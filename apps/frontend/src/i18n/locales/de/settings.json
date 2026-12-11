@@ -1979,5 +1979,15 @@
       "internalTransfer": "Interne Übertragung",
       "notExternal": "Nicht als extern markiert"
     }
-  }
+  },
+  "after_tax_title": "Nettovermögen nach Steuern",
+  "after_tax_description": "Zeigt Werte, als würde heute alles verkauft, abzüglich der Steuer auf nicht realisierte Gewinne und etwaiger Ausstiegskosten. Standardmäßig aus; es sind keine Sätze oder Regeln voreingestellt.",
+  "after_tax_enabled": "Werte nach Steuern im Dashboard anzeigen",
+  "after_tax_rate": "Steuersatz auf Gewinne (%)",
+  "after_tax_exempt_accounts": "Steuerbefreite Konten",
+  "after_tax_exempt_accounts_description": "Gewinne in diesen Konten werden nicht besteuert, z. B. steuerbegünstigte Alters- oder Sparkonten. Ausstiegskosten gelten weiterhin.",
+  "after_tax_json": "Konfiguration (JSON)",
+  "after_tax_json_description": "Kopieren Sie dies als Sicherung oder fügen Sie eine gespeicherte Konfiguration ein. Ausstiegskosten (eine Gebühr pro Einheit beim Verkauf oder bei der Rückgabe, zugeordnet nach Symbolpräfix und Eröffnungsdatum) werden hier festgelegt.",
+  "after_tax_json_save": "Konfiguration speichern",
+  "after_tax_json_invalid": "Ungültige Konfiguration"
 }

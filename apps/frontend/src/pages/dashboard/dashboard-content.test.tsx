@@ -57,6 +57,17 @@ vi.mock("@/lib/settings-provider", () => ({
   useSettingsContext: vi.fn(),
 }));
 
+const afterTaxMocks = vi.hoisted(() => ({ value: null as unknown, toggle: vi.fn() }));
+vi.mock("@/hooks/use-after-tax-valuation", () => ({
+  useAfterTaxValuation: () =>
+    afterTaxMocks.value ?? {
+      config: { enabled: false },
+      configured: false,
+      netValuation: null,
+      toggle: afterTaxMocks.toggle,
+    },
+}));
+
 vi.mock("@tanstack/react-query", () => ({
   keepPreviousData: Symbol("keepPreviousData"),
   useQuery: vi.fn(),
@@ -160,6 +171,7 @@ const mockUseSettingsContext = vi.mocked(useSettingsContext);
 
 describe("DashboardContent", () => {
   beforeEach(() => {
+    afterTaxMocks.value = null;
     uiMocks.intervalCode = "3M";
     uiMocks.realIntervals = false;
     vi.clearAllMocks();
@@ -416,6 +428,70 @@ describe("DashboardContent", () => {
     expect(screen.queryByText("balance:100")).not.toBeInTheDocument();
     expect(screen.getByTestId("portfolio-as-of")).toHaveTextContent("2026-06-01T12:30:00Z");
     expect(screen.getByTestId("portfolio-as-of")).not.toHaveTextContent("2026-06-01T13:00:00Z");
+  });
+
+  it("hides the after-tax toggle until a rate or exit cost is set", () => {
+    mockCurrentValuation(125);
+    mockUseHoldings.mockReturnValue({
+      holdings: [],
+      isLoading: false,
+      error: null,
+    } as unknown as ReturnType<typeof useHoldings>);
+    mockUseValuationHistory.mockReturnValue({
+      valuationHistory: [],
+      isLoading: false,
+      error: null,
+    } as unknown as ReturnType<typeof useValuationHistory>);
+    mockUseSettingsContext.mockReturnValue({
+      settings: { baseCurrency: "USD" },
+    } as unknown as ReturnType<typeof useSettingsContext>);
+    mockUseQuery.mockReturnValue({ isLoading: false, data: null } as unknown as ReturnType<
+      typeof useQuery
+    >);
+
+    render(<DashboardContent />);
+
+    expect(screen.queryByTestId("dashboard-after-tax-toggle")).not.toBeInTheDocument();
+    expect(screen.getByText("balance:125")).toBeInTheDocument();
+  });
+
+  it("shows the net headline and toggles the after-tax view", async () => {
+    afterTaxMocks.value = {
+      config: { enabled: true },
+      configured: true,
+      netValuation: {
+        netAccounts: [],
+        netTotalBase: 100,
+        totalDeductionBase: 25,
+        deductionByAccount: {},
+      },
+      toggle: afterTaxMocks.toggle,
+    };
+    mockCurrentValuation(125);
+    mockUseHoldings.mockReturnValue({
+      holdings: [],
+      isLoading: false,
+      error: null,
+    } as unknown as ReturnType<typeof useHoldings>);
+    mockUseValuationHistory.mockReturnValue({
+      valuationHistory: [],
+      isLoading: false,
+      error: null,
+    } as unknown as ReturnType<typeof useValuationHistory>);
+    mockUseSettingsContext.mockReturnValue({
+      settings: { baseCurrency: "USD" },
+    } as unknown as ReturnType<typeof useSettingsContext>);
+    mockUseQuery.mockReturnValue({ isLoading: false, data: null } as unknown as ReturnType<
+      typeof useQuery
+    >);
+
+    render(<DashboardContent />);
+
+    expect(screen.getByText("balance:100")).toBeInTheDocument();
+    const toggle = screen.getByTestId("dashboard-after-tax-toggle");
+    expect(toggle).toHaveAttribute("aria-pressed", "true");
+    await userEvent.click(toggle);
+    expect(afterTaxMocks.toggle).toHaveBeenCalledOnce();
   });
 
   it("requests all-time valuation history without the 1970 sentinel range", () => {

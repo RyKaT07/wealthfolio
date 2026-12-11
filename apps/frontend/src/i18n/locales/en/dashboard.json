@@ -112,5 +112,8 @@
     "unavailable": "The selected portfolio is no longer available. Showing all accounts.",
     "load_error": "Unable to load the selected portfolio.",
     "empty": "No accounts to display in this portfolio."
-  }
+  },
+  "after_tax_toggle": "After tax",
+  "after_tax_toggle_hint": "Show values as if sold today, net of tax and exit costs",
+  "after_tax_net_of": "net of {{amount}}"
 }

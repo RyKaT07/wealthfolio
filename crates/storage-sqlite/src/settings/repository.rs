@@ -10,9 +10,9 @@ use crate::schema::{accounts, assets};
 use wealthfolio_core::assets::AssetKind;
 use wealthfolio_core::errors::Result;
 use wealthfolio_core::settings::{
-    Settings, SettingsRepositoryTrait, SettingsUpdate, CURRENCY_FORMATTING_REGIONS_KEY,
-    DEFAULT_FONT, DEFAULT_GAIN_COLORS, DEFAULT_THEME_ID, GAIN_COLORS, GAIN_COLORS_KEY,
-    INSIGHTS_OVERVIEW_LAYOUT_KEY, TEXT_SIZE_KEY, THEME_ID_KEY,
+    Settings, SettingsRepositoryTrait, SettingsUpdate, AFTER_TAX_KEY,
+    CURRENCY_FORMATTING_REGIONS_KEY, DEFAULT_FONT, DEFAULT_GAIN_COLORS, DEFAULT_THEME_ID,
+    GAIN_COLORS, GAIN_COLORS_KEY, INSIGHTS_OVERVIEW_LAYOUT_KEY, TEXT_SIZE_KEY, THEME_ID_KEY,
 };
 
 pub struct SettingsRepository {
@@ -76,6 +76,7 @@ impl SettingsRepositoryTrait for SettingsRepository {
                 INSIGHTS_OVERVIEW_LAYOUT_KEY => {
                     settings.insights_overview_layout = serde_json::from_str(&value).ok();
                 }
+                AFTER_TAX_KEY => settings.after_tax = serde_json::from_str(&value).ok(),
                 _ => {} // Ignore unknown settings
             }
         }
@@ -257,6 +258,18 @@ impl SettingsRepositoryTrait for SettingsRepository {
                     tx.update(&AppPreferenceDB(&row))?;
                 }
 
+                if let Some(ref after_tax) = settings.after_tax {
+                    let row = AppSettingDB {
+                        setting_key: AFTER_TAX_KEY.to_string(),
+                        setting_value: serde_json::Value::Object(after_tax.clone()).to_string(),
+                    };
+                    diesel::replace_into(app_settings)
+                        .values(&row)
+                        .execute(tx.conn())
+                        .map_err(StorageError::from)?;
+                    tx.update(&AppPreferenceDB(&row))?;
+                }
+
                 Ok(())
             })
             .await
@@ -401,6 +414,49 @@ mod tests {
                 .insights_overview_layout
                 .unwrap()["hiddenWidgets"],
             json!([])
+        );
+    }
+
+    #[tokio::test]
+    async fn after_tax_round_trips_and_survives_unrelated_updates() {
+        let (repo, _dir) = setup().await;
+        assert!(repo.get_settings().unwrap().after_tax.is_none());
+        let config = json!({
+            "version": 1,
+            "enabled": true,
+            "rate": 0.2,
+            "exemptAccountIds": ["acc-1"],
+            "exitCosts": [{"symbolPrefix": "BOND", "feePerUnit": 1.5, "capAtGain": true}]
+        });
+        let update: SettingsUpdate = serde_json::from_value(json!({ "afterTax": config })).unwrap();
+        repo.update_settings(&update).await.unwrap();
+        let theme_update = serde_json::from_value(json!({"theme": "dark"})).unwrap();
+        repo.update_settings(&theme_update).await.unwrap();
+        let loaded = repo.get_settings().unwrap();
+        assert_eq!(loaded.theme, "dark");
+        assert_eq!(loaded.after_tax.as_ref(), config.as_object());
+        assert_eq!(
+            serde_json::from_str::<serde_json::Value>(&repo.get_setting(AFTER_TAX_KEY).unwrap())
+                .unwrap(),
+            config
+        );
+    }
+
+    #[tokio::test]
+    async fn after_tax_syncs_to_other_devices() {
+        use crate::schema::sync_outbox;
+        let (repo, _dir) = setup().await;
+        let update: SettingsUpdate =
+            serde_json::from_value(json!({ "afterTax": {"version": 1, "rate": 0.3} })).unwrap();
+        repo.update_settings(&update).await.unwrap();
+        let mut conn = get_connection(&repo.pool).unwrap();
+        let events: Vec<(String, String)> = sync_outbox::table
+            .select((sync_outbox::entity, sync_outbox::entity_id))
+            .load(&mut conn)
+            .unwrap();
+        assert_eq!(
+            events,
+            vec![("app_preference".to_string(), AFTER_TAX_KEY.to_string())]
         );
     }
 

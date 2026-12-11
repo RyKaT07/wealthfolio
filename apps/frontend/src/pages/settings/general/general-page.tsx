@@ -2,6 +2,7 @@ import { Separator } from "@wealthfolio/ui/components/ui/separator";
 import { useTranslation } from "react-i18next";
 import { usePlatform } from "@/hooks/use-platform";
 import { SettingsHeader } from "../settings-header";
+import { AfterTaxSettings } from "./after-tax-settings";
 import { AutoUpdateSettings } from "./auto-update-settings";
 import { BaseCurrencySettings } from "./currency-settings";
 import { DatabaseEncryptionSettings } from "./database-encryption-settings";
@@ -24,6 +25,9 @@ export default function GeneralSettingsPage() {
       <LanguageRegionSettings />
       <div className="pt-6">
         <ReturnMethodSettings />
+      </div>
+      <div className="pt-6">
+        <AfterTaxSettings />
       </div>
       <div className="pt-6">
         <ExchangeRatesSettings />
